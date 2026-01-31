@@ -78,3 +78,13 @@
             @Param("toDate") LocalDateTime toDate
     );
 ```
+```java
+long countByCounselingDateGreaterThanEqualAndCounselingDateLessThan(LocalDateTime from, LocalDateTime to);
+```
+wird zu:
+```java
+  select count(c1_0.id)
+  from counselings c1_0
+  where c1_0.counseling_date >= ?
+    and c1_0.counseling_date < ?
+```
