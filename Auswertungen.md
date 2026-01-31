@@ -14,7 +14,9 @@
             ) as sub
             """, nativeQuery = true)
     long countClientsWithFirstCounselingInRange(LocalDateTime from, LocalDateTime to);
+```
 
+```java
     @Query("SELECT COALESCE(cl.language, 'unbekannt') as key, COUNT(co) as count " +
             "FROM Client cl JOIN cl.counselings co " +
             "WHERE cl.interpreterNecessary != true " +
@@ -35,7 +37,9 @@
             @Param("fromDate") LocalDateTime fromDate,
             @Param("toDate") LocalDateTime toDate
     );
+```
 
+```java
     @Query("SELECT COALESCE(cl.gender, 'unbekannt') as key, COUNT(DISTINCT cl.id) as count " +
             "FROM Client cl " +
             "JOIN cl.counselings co " +
@@ -44,7 +48,9 @@
             "GROUP BY cl.gender")
     List<KeyCountProjection> countByGenderInDateRange(@Param("fromDate") LocalDateTime fromDate,
                                                       @Param("toDate") LocalDateTime toDate);
+```
 
+```java
     @Query("select COALESCE(cl.sector, 'unbekannt') as key, count(distinct cl.id) as count " +
             "from Client cl JOIN cl.counselings co" +
             "  where co.counselingDate >= :fromDate" +
@@ -52,7 +58,7 @@
             " group by cl.sector")
     List<KeyCountProjection> countBySectorInDateRange(@Param("fromDate") LocalDateTime fromDate,
                                                       @Param("toDate") LocalDateTime toDate);
-
+```java
     @Query(value = "SELECT ca.name as key, COUNT(*) as count " +
             "FROM categories ca " +
             "JOIN join_category jc ON ca.id = jc.category_id " +
