@@ -58,6 +58,8 @@
             " group by cl.sector")
     List<KeyCountProjection> countBySectorInDateRange(@Param("fromDate") LocalDateTime fromDate,
                                                       @Param("toDate") LocalDateTime toDate);
+```
+
 ```java
     @Query(value = "SELECT ca.name as key, COUNT(*) as count " +
             "FROM categories ca " +
