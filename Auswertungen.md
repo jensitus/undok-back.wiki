@@ -27,7 +27,9 @@
             LocalDateTime fromDate,
             LocalDateTime toDate
     );
+```
 
+```java
     @Query("SELECT COALESCE(cl.nationality, 'keine Angabe') as key, COUNT(DISTINCT cl.id) as count " +
             "FROM Client cl JOIN cl.counselings co " +
             "WHERE co.counselingDate >= :fromDate " +
