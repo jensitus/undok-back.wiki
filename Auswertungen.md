@@ -82,7 +82,7 @@
 long countByCounselingDateGreaterThanEqualAndCounselingDateLessThan(LocalDateTime from, LocalDateTime to);
 ```
 wird zu:
-```java
+```sql
   select count(c1_0.id)
   from counselings c1_0
   where c1_0.counseling_date >= ?
