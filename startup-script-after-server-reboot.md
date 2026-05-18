@@ -1,3 +1,6 @@
+Das hier lokal ausgeführt
+./setup-autostart.sh test
+
 ```bash
 
 #!/bin/bash
@@ -123,3 +126,26 @@ echo "Autostart log after a reboot: ~/undok-back/startup.log on each server."
 echo "To verify the cron entry later: ssh <server> 'crontab -l'"
 
 ```
+
+wird am Server dann zu dem:
+
+```bash
+#!/bin/bash
+cd "/home/pacs/udv00/users/dbdev/undok-back"
+
+if [ -f backend.pid ] && kill -0 "$(cat backend.pid)" 2>/dev/null; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] already running (PID: $(cat backend.pid))" >> startup.log
+    exit 0
+fi
+
+if [ ! -e current.jar ]; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: current.jar not found in /home/pacs/udv00/users/dbdev/undok-back" >> startup.log
+    exit 1
+fi
+
+nohup /usr/lib/jvm/java-17-openjdk-amd64/bin/java -Dspring.profiles.active=test -jar current.jar >> application.log 2>&1 &
+PID=$!
+echo "$PID" > backend.pid
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] started (PID: $PID, profile: test)" >> startup.log
+```
+
