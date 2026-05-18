@@ -1,6 +1,6 @@
 * Das hier lokal ausgeführt
 * **./setup-autostart.sh test**
-* installiert am Server ein script, das ist weiter unten
+* installiert am Server (test) ein script, das ist weiter unten
 
 ```bash
 
