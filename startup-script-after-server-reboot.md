@@ -1,3 +1,5 @@
+```bash
+
 #!/bin/bash
 
 ################################################################################
@@ -119,3 +121,5 @@ echo ""
 echo -e "${GREEN}Setup complete.${NC}"
 echo "Autostart log after a reboot: ~/undok-back/startup.log on each server."
 echo "To verify the cron entry later: ssh <server> 'crontab -l'"
+
+```
