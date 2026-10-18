@@ -9,7 +9,7 @@ SET    status                  = 'CLOSED',
                                FROM   counselings c
                                WHERE  c.case_id = cases.id),
        updated_at              = now()
-WHERE  id = '<case-uuid>'
+WHERE  id = '<case-uuid>'                    -- e.g. 0ea2cf2d-dc80-4daf-93fd-7cea571d3daa
     AND  status <> 'CLOSED'                  -- don't close twice
     AND  (start_date IS NULL OR start_date <= CURRENT_DATE)
 RETURNING id, client_id, status, start_date, end_date, total_consultation_time;
